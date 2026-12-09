@@ -5,16 +5,20 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: RoutinesFuel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+      - name: Unpack the newest project zip
+        run: |
+          ZIP=$(ls RoutinesFuel-android-*.zip | sort -V | tail -1)
+          echo "Using $ZIP"
+          rm -rf RoutinesFuel
+          unzip -q "$ZIP"
       - name: Build debug APK
+        working-directory: RoutinesFuel
         run: |
           chmod +x gradlew
           for i in 1 2 3; do
