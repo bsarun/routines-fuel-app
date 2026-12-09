@@ -1,4 +1,4 @@
-# Routines and Fuel (Android, Kotlin) - version 0.1
+# Routines and Fuel (Android, Kotlin) - version 0.2
 
 Core features first. Written in Kotlin with Jetpack Compose. All data stays on the phone.
 
@@ -24,30 +24,43 @@ Upload this whole folder to a GitHub repository. The file .github/workflows/buil
 builds the APK on every push. Download it from the repository's Actions tab, under the
 latest run, in the "Artifacts" section.
 
-## What version 0.1 does
+## What is in version 0.2
 
-- Today: next activity, today's tasks and prep steps with tick boxes, documents needing attention
-- Recurring tasks on chosen weekdays, with an optional time
-- Prep steps attached to a task and shown on the right earlier day (for example calls the day before)
-- Call tasks: pick the number from contacts, tap Call, then answer Done or No answer (reminds in 1 hour)
-- Alarm that rings until dismissed, with a 5 minute snooze; alarms survive a phone restart
-- 8 pm summary of tomorrow, with a week count on Sundays and document expiry warnings
-- Upcoming: tomorrow, next 7 days, next 30 days
-- Skip the next occurrence of a task
-- Vehicles: type, name, odometer, mileage, bought date, tyre date; odometer correction
-- Vehicle report by date range: service, parts and other costs
-- Add a cost: service, spare part, tyres, insurance, PUC, other
-- Documents: driving licence, plus insurance and PUC per vehicle, with valid / days left / expired
-- Driver profile with a break plan
+Everything from version 0.1 (tasks, prep steps, call tasks, alarms, 8 pm summary, vehicles,
+costs, documents, driver profile), plus:
 
-## Not in this version (planned for version 2)
+- Ride recording in the background with a live odometer per vehicle
+- Automatic movement detection: a notification asks which vehicle, one tap starts the ride
+- "Start a ride now" in the Vehicles tab, for when detection misses
+- Ride ends by itself after 5 minutes stopped, or with End ride
+- Start journey on "Go somewhere" tasks, with the last journey's distance, time and fuel shown
+- Map of the route (OpenStreetMap), live during a ride and in Travel
+- Fuel station prompt: when a ride stops for a minute at a fuel station on the map,
+  the app asks for the amount; litres, odometer, location and time are filled in
+- Fuel log (read-only) with mileage worked out from fill-ups
+- Travel tab: day, week, month and year, with distance, time, money spent, split by vehicle
+- Vehicle report now includes fuel, driving time, distance, odometer range and cost per km
+- Break and water reminders during rides, spoken aloud, timed from the driver profile
 
-- Automatic ride detection, live odometer, maps and journeys
-- Fuel station prompt and fuel log (so reports show no fuel cost, driving time or distance yet)
-- Break and water reminders while driving
-- Travel history
-- Google Drive sync
+IMPORTANT: version 0.2 is signed with a fixed key (app/debug.keystore) so later versions
+install over it. Version 0.1 used a different key, so uninstall 0.1 from the phone once
+before installing 0.2. Its data will be lost.
+
+The phase 2 code has not been compiled or run yet. Send any build errors back.
+
+## Permissions the app asks for
+
+- Notifications: alarms, summaries and prompts
+- Location: to measure distance and draw the route while a ride is recording
+- Physical activity: to notice when you start driving
+
+## Not in this version
+
+- Google Drive sync (phase 3)
+- Fetching the petrol price automatically (you type it once on the fuel prompt)
 - More than one driver
+- A route estimate before a journey starts (the last journey for that task is shown instead)
+- Recording that starts with no tap at all
 
 ## Where things are
 
@@ -59,6 +72,8 @@ latest run, in the "Artifacts" section.
 - app/src/main/java/com/routinesfuel/app/TaskScreens.kt   Today, Upcoming, task detail, task editor
 - app/src/main/java/com/routinesfuel/app/VehicleScreens.kt vehicles, report, costs, documents, driver
 - app/src/main/java/com/routinesfuel/app/Ui.kt            colours and shared pieces
+- app/src/main/java/com/routinesfuel/app/Ride.kt          ride recording service, movement detection, fuel station lookup
+- app/src/main/java/com/routinesfuel/app/RideScreens.kt   vehicle question, live ride, fuel prompt, fuel log, Travel
 
 Versions: Android Gradle Plugin 8.7.3, Kotlin 2.0.21, Gradle 8.9, Compose BOM 2024.12.01,
 minimum Android 8.0 (API 26).
